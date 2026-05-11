@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for Mobile Menu Interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Rubik', sans-serif; }
+    </style>
+    <title>About Us | CyndiStores</title>
+</head>
+<body x-data="{ mobileMenuOpen: false }">
+
+    <div class="bg-white min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white border-b sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <!-- Logo -->
+                    <div class="text-2xl font-bold text-pink-600 tracking-tight">CyndiStores</div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                        <a href="index.html" class="hover:text-pink-500 transition">Home</a>
+                        <a href="products.html" class="hover:text-pink-500 transition">Shop</a>
+                        <!-- <a href="#" class="hover:text-pink-500 transition">Cleaning</a> -->
+                        <a href="about.html" class="text-pink-600 font-bold transition">About Us</a>
+                        <a href="contact.html" class="hover:text-pink-500 transition">Contact Us</a>
+                    </div>
+
+                    <!-- Desktop CTA & Hamburger Button -->
+                    <div class="flex items-center space-x-4">
+                        <a href="products.html" class="hidden sm:block bg-pink-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-pink-700 transition">Shop Now</a>
+                        
+                        <!-- Hamburger Toggle -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg focus:outline-none">
+                            <svg x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <svg x-show="mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-4"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-4"
+                 class="md:hidden bg-white border-b absolute w-full left-0 shadow-lg" 
+                 style="display: none;">
+                <div class="px-4 pt-2 pb-6 space-y-1">
+                    <a href="index.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Home</a>
+                    <a href="products.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Shop Now</a>
+                    <!-- <a href="#" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Cleaning</a> -->
+                    <a href="about.html" class="block px-3 py-3 text-base font-bold text-pink-600 bg-pink-50 rounded-md">About Us</a>
+                    <a href="contact.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Contact Us</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header / Breadcrumb -->
+        <div class="bg-pink-50 py-16 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">Our Story</h1>
+                <p class="text-pink-600 font-medium mt-4 text-lg">Get to know the heart behind CyndiStores</p>
+            </div>
+        </div>
+
+        <!-- Main Content (Founder Section) -->
+        <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Owner Image Placeholder -->
+                <div class="relative order-2 lg:order-1">
+                    <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl bg-gray-100 border border-gray-200">
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 italic">
+                            <div class="text-center p-8">
+                                <p class="mb-2 font-bold text-gray-600">Photo of Cynthia Njeri Gicandi</p>
+                                <p class="text-sm">Founder & Visionary</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-pink-100 rounded-full -z-10"></div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Meet Cynthia Njeri Gicandi</h2>
+                    <div class="space-y-5 text-gray-600 leading-relaxed text-lg">
+                        <p>
+                            Welcome to <span class="font-bold text-pink-600">CyndiStores</span>. My journey started with a simple belief: that every person deserves access to quality products that make them feel confident, comfortable, and cared for.
+                        </p>
+                        <p>
+                            As the founder, I wanted to create a one-stop destination that caters to the modern lifestyle. Whether it's the beauty products that enhance your natural glow, the cleaning essentials that keep your sanctuary fresh, or the clothes that help you express your unique style—everything here is handpicked with love and care.
+                        </p>
+                        <p>
+                            At CyndiStores, we don't just sell products; we offer solutions that simplify your day and bring a touch of elegance to your routine. Thank you for being part of our community.
+                        </p>
+                    </div>
+                    
+                    <!-- Signature or Quote -->
+                    <div class="mt-8 pt-8 border-t border-gray-100">
+                        <p class="text-xl font-medium text-gray-900 italic">"Quality isn't just a standard; it's our promise."</p>
+                        <p class="mt-2 text-pink-600 font-bold uppercase tracking-widest text-sm">— Cynthia Njeri Gicandi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="bg-gray-50 py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-900">What We Stand For</h2>
+                    <div class="h-1 w-20 bg-pink-500 mx-auto mt-4"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-pink-500">
+                        <div class="text-pink-500 mb-4 text-3xl font-bold">01</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Quality First</h3>
+                        <p class="text-gray-500 leading-relaxed">Every item in our store undergoes a rigorous selection process to ensure it meets our high standards.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-pink-500">
+                        <div class="text-pink-500 mb-4 text-3xl font-bold">02</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Community Driven</h3>
+                        <p class="text-gray-500 leading-relaxed">We listen to our customers. Your feedback shapes our collections and drives our innovation.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-sm border-b-4 border-pink-500">
+                        <div class="text-pink-500 mb-4 text-3xl font-bold">03</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Empowerment</h3>
+                        <p class="text-gray-500 leading-relaxed">We aim to empower women through fashion and self-care, helping everyone feel their best daily.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                    <div class="text-2xl font-bold text-pink-600 mb-4">CyndiStores</div>
+                    <p class="text-gray-500 max-w-xs mx-auto md:mx-0 text-sm leading-relaxed">Your one-stop shop for beauty, home care, and fashion essentials.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="text-gray-500 space-y-3 text-sm">
+                        <li><a href="index.html" class="hover:text-pink-600">Home</a></li>
+                        <li><a href="about.html" class="hover:text-pink-600">About Us</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Contact</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="text-gray-500 space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-pink-600">Beauty</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Cleaning</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Fashion</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t text-center text-gray-400 text-xs">
+                &copy; 2026 CyndiStores. All rights reserved.
+            </div>
+        </footer>
+    </div>
+    
+</body>
+</html>

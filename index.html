@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for the interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Rubik', sans-serif; }
+    </style>
+    <title>Cyndi Stores</title>
+</head>
+<body x-data="{ mobileMenuOpen: false }">
+
+    <div class="bg-gray-50 min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white border-b sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <!-- Logo -->
+                    <div class="text-2xl font-bold text-pink-600 tracking-tight">CyndiStores</div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                        <a href="products.html" class="hover:text-pink-500 transition">Shop</a>
+                        <a href="about.html" class="hover:text-pink-500 transition">About Us</a>
+                        <a href="contact.html" class="hover:text-pink-500 transition">Contact Us</a>
+                    </div>
+
+                    <!-- Desktop CTA & Hamburger Button -->
+                    <div class="flex items-center space-x-4">
+                        <button class="hidden sm:block bg-pink-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-pink-700 transition">Shop Now</button>
+                        
+                        <!-- Hamburger Toggle -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <svg x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <svg x-show="mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-4"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-4"
+                 class="md:hidden bg-white border-b absolute w-full left-0 shadow-lg" 
+                 style="display: none;">
+                <div class="px-4 pt-2 pb-6 space-y-1">
+                    <a href="#" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Beauty</a>
+                    <!-- <a href="#" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Cleaning</a> -->
+                    <a href="#" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">About Us</a>
+                    <a href="contact.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-pink-50 hover:text-pink-600 rounded-md">Contact Us</a>
+                    <div class="pt-4 px-3">
+                        <a href="products.html" class="w-full bg-pink-600 text-white px-4 py-3 rounded-lg font-bold">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+<!-- Hero Section -->
+<header class="relative bg-pink-50 py-12 lg:py-24 overflow-hidden">
+    <!-- Decorative background element -->
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-pink-100 rounded-full blur-3xl opacity-50"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center relative z-10">
+        <div class="lg:w-1/2 text-center lg:text-left mb-12 lg:mb-0">
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                Elevate Your <span class="text-pink-600">Lifestyle</span> & Beauty
+            </h1>
+            <p class="text-base md:text-lg text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0">
+                From glowing skin and trendy fashion to a spotless home. Discover curated essentials handpicked by Cynthia for the modern woman.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#categories" class="bg-gray-900 text-white px-8 py-4 rounded-xl text-center font-bold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl">
+                    Explore Collections
+                </a>
+                <a href="products.html" class="border-2 border-pink-600 text-pink-600 px-8 py-4 rounded-xl text-center font-bold hover:bg-pink-600 hover:text-white transition-all">
+                    New Arrivals
+                </a>
+            </div>
+        </div>
+
+        <!-- Responsive Image Grid -->
+        <div class="w-full lg:w-1/2 grid grid-cols-2 gap-4 md:gap-6">
+            <div class="space-y-4 md:space-y-6">
+                <div class="h-48 md:h-80 overflow-hidden rounded-2xl shadow-xl border-4 border-white">
+                    <img 
+                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=600" 
+                        alt="Luxury Beauty Care" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="h-32 md:h-48 overflow-hidden rounded-2xl shadow-lg border-4 border-white hidden md:block">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400" 
+                        alt="Home Cleaning Essentials" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+            <div class="space-y-4 md:space-y-6 pt-8 md:pt-12">
+                <div class="h-48 md:h-80 overflow-hidden rounded-2xl shadow-xl border-4 border-white">
+                    <img 
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600" 
+                        alt="Trendy Women's Fashion" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="h-32 md:h-48 overflow-hidden rounded-2xl shadow-lg border-4 border-white">
+                    <img 
+                        src="https://images.unsplash.com/photo-1481349518771-20055b2a7b24?auto=format&fit=crop&q=80&w=400" 
+                        alt="Self Care Products" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+       <!-- Featured Categories -->
+<section id="categories" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Shop by Category</h2>
+        <div class="h-1 w-16 bg-pink-500 mx-auto mt-3"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <!-- Beauty Card -->
+        <div class="group relative overflow-hidden rounded-2xl shadow-sm border bg-white">
+            <div class="h-64 md:h-80 overflow-hidden bg-rose-100">
+                <img 
+                    src="https://karammdskin.com/cdn/shop/articles/Skincare_Products_You_Don_t_Need_Some_That_You_Do_a0430aa3-cf0f-48a8-bdc3-91ff68b84d0b.jpg?v=1769634208&width=1500" 
+                    alt="Beauty Products" 
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                >
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">Skincare & Glow</h3>
+                <p class="text-gray-500 text-sm mb-4">Premium serums, moisturizers, and makeup.</p>
+                <a href="#" class="text-pink-600 font-semibold group-hover:underline">Browse Beauty &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Cleaning Card -->
+        <div class="group relative overflow-hidden rounded-2xl shadow-sm border bg-white">
+            <div class="h-64 md:h-80 overflow-hidden bg-blue-50">
+                <img 
+                    src="https://i.etsystatic.com/21963568/r/il/0e2f21/5086774738/il_1080xN.5086774738_n142.jpg" 
+                    alt="Cleaning Supplies" 
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                >
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">Essential Cleaning</h3>
+                <p class="text-gray-500 text-sm mb-4">Organic soaps and powerful home solutions.</p>
+                <a href="#" class="text-pink-600 font-semibold group-hover:underline">Browse Cleaning &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Clothing Card -->
+        <div class="group relative overflow-hidden rounded-2xl shadow-sm border bg-white">
+            <div class="h-64 md:h-80 overflow-hidden bg-purple-50">
+                <img 
+                    src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&q=80&w=800" 
+                    alt="Beautiful Apparel" 
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                >
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">Beautiful Apparel</h3>
+                <p class="text-gray-500 text-sm mb-4">Latest trends for the modern woman.</p>
+                <a href="#" class="text-pink-600 font-semibold group-hover:underline">Browse Clothes &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Newsletter Section -->
+        <section class="bg-gray-900 py-12 md:py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Join the Community</h2>
+                <p class="text-gray-400 mb-8 text-sm md:text-base">Get 10% off your first order and stay updated.</p>
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-5 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <button class="bg-pink-600 text-white px-8 py-3 rounded-md font-bold hover:bg-pink-700 transition">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                    <div class="text-2xl font-bold text-pink-600 mb-4">CyndiStores</div>
+                    <p class="text-gray-500 max-w-xs mx-auto md:mx-0 text-sm leading-relaxed">Your one-stop shop for beauty, home care, and fashion essentials.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="text-gray-500 space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-pink-600">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-pink-600">Contact</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="text-gray-500 space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-pink-600">Beauty</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Cleaning</a></li>
+                        <li><a href="#" class="hover:text-pink-600">Fashion</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t text-center text-gray-400 text-xs">
+                &copy; 2026 CyndiStores. All rights reserved.
+            </div>
+        </footer>
+    </div>
+    
+</body>
+</html>
